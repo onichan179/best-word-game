@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDWEAVE — a 90-second word-weaving blitz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">WORD<span>WEAVE</span></div>
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">BEST WORD</span><span id="hud-best" class="hud-value">—</span></div>
+      <div class="hud-box timer"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">1:30</span></div>
+    </div>
+  </header>
+  <div id="timer-bar"><div id="timer-fill"></div></div>
+
+  <main>
+    <!-- How to play / title screen -->
+    <section id="screen-menu" class="screen">
+      <h1>WORD<span>WEAVE</span></h1>
+      <p class="tagline">A 90-second anagram blitz with a twist: weave your words together.</p>
+      <div class="rules">
+        <div class="rule"><b>1 · BUILD</b><span>Type or click tiles to build a word (3–7 letters), then press <kbd>Enter</kbd>. Each tile can be used once.</span></div>
+        <div class="rule"><b>2 · WEAVE</b><span>A word that shares a letter with your last word keeps the weave alive — streak ×1.5, ×2, ×2.5… A word with no shared letter breaks it.</span></div>
+        <div class="rule"><b>3 · CLIMB</b><span>A word exactly one letter longer than the last earns LADDER +15. Use all 7 tiles for BINGO +50 and +10 seconds. The gold tile is worth triple.</span></div>
+        <div class="rule"><b>4 · KEEP GOING</b><span>Used tiles are replaced with fresh letters, so the rack never runs dry. Find as many words as you can before the clock runs out.</span></div>
+      </div>
+      <button id="btn-start" class="big-btn">▶ &nbsp;START WEAVING</button>
+      <p class="controls">Controls — type letters · <kbd>Enter</kbd> submit · <kbd>Backspace</kbd> undo · <kbd>Esc</kbd> clear · <kbd>R</kbd> restart · mouse: click tiles</p>
+      <p id="menu-best" class="best-line"></p>
+    </section>
+
+    <!-- The round in progress -->
+    <section id="screen-play" class="screen" hidden>
+      <div id="message" class="message info">Build a word — type or click the tiles!</div>
+      <div id="current-word" class="current-word" aria-live="polite"><span class="placeholder">your word…</span></div>
+      <div id="rack" class="rack" role="group" aria-label="Letter rack"></div>
+      <div class="play-row">
+        <button id="btn-submit" class="btn">ENTER ↵</button>
+        <button id="btn-undo" class="btn">⌫ UNDO</button>
+        <button id="btn-clear" class="btn">CLEAR</button>
+        <div class="streak-box">WEAVE STREAK <b id="streak">×1</b><span id="streak-note">share a letter to weave</span></div>
+      </div>
+      <div class="found-wrap">
+        <h2>WORDS FOUND <span id="found-count">0</span></h2>
+        <ul id="found-list" class="found-list"></ul>
+        <p id="found-empty" class="found-empty">No words yet — your first word sets the thread.</p>
+      </div>
+    </section>
+
+    <!-- End of round -->
+    <section id="screen-over" class="screen" hidden>
+      <h1>TIME'S UP!</h1>
+      <p class="tagline">The loom stops. Here is how your weaving went.</p>
+      <div class="results">
+        <div class="result-big"><span class="hud-label">FINAL SCORE</span><b id="over-score">0</b></div>
+        <div class="result-grid">
+          <div><span class="hud-label">WORDS</span><b id="over-words">0</b></div>
+          <div><span class="hud-label">BEST WORD</span><b id="over-best">—</b></div>
+          <div><span class="hud-label">LETTERS USED</span><b id="over-letters">0</b></div>
+          <div><span class="hud-label">BEST STREAK</span><b id="over-streak">×1</b></div>
+        </div>
+      </div>
+      <h2>YOUR WORDS</h2>
+      <ul id="over-list" class="found-list"></ul>
+      <button id="btn-again" class="big-btn">↻ &nbsp;WEAVE AGAIN (R)</button>
+      <button id="btn-menu" class="btn ghost">HOW TO PLAY</button>
+    </section>
+  </main>
+
+  <footer class="foot">WORDWEAVE — an original word game. No account, no network, just letters.</footer>
+</div>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
