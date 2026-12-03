@@ -1,5 +1,5 @@
 // WORDWEAVE — the dictionary. The full word list lives in words.txt beside this
-// file (11,950 common English words, 3-7 letters, one per line) and is fetched
+// file (1,581 common English words, 3-7 letters, one per line) and is fetched
 // when the game is served; a small built-in list below is only a fallback so the
 // game still plays when opened straight from disk (file://), where fetch is blocked.
 
