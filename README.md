@@ -23,7 +23,7 @@ node scripts/take-shots.mjs   # retakes the 4 screenshots in screenshots/
 
 ## Files
 
-- `game/` — the game itself (static files, no build step): `index.html`, `src/style.css`, and the modules `config.js`, `dictionary.js` (+ `words.txt`, 11,950 common English words), `input.js`, `main.js`, `random.js`, `rack.js`, `render.js`, `scoring.js`, `world.js`.
+- `game/` — the game itself (static files, no build step): `index.html`, `src/style.css`, and the modules `config.js`, `dictionary.js` (+ `words.txt`, 1,581 common English words), `input.js`, `main.js`, `random.js`, `rack.js`, `render.js`, `scoring.js`, `world.js`.
 - `main.ts` — the hand-in program: copies `game/` and `screenshots/` to `/output` and writes `dossier.json` via `vendor/makefun-game.ts`.
 - `screenshots/` — 4 real renders of the game: how-to-play, a round in progress, a weave streak, and the end of a round.
 - `tests/logic.test.mjs` — scoring, rack, dictionary and full-round tests.
