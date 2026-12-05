@@ -30,6 +30,9 @@ export function createGame(dictionary, seed) {
     streak: 0,
     bestStreak: 0,
     prevWord: null,
+    breakdown: { base: 0, weave: 0, ladder: 0, bingo: 0, thread: 0 },
+    bestChain: [], // the words of the longest weave streak, in order
+    chain: [], // the words of the current weave streak, in order
     timeLeftMs: ROUND_MS,
     message: null, // { text, kind } — kind: good | bad | info
     words: 0,
@@ -73,6 +76,9 @@ export function createGame(dictionary, seed) {
     game.streak = 0;
     game.bestStreak = 0;
     game.prevWord = null;
+    game.breakdown = { base: 0, weave: 0, ladder: 0, bingo: 0, thread: 0 };
+    game.bestChain = [];
+    game.chain = [];
     game.words = 0;
     game.lettersUsed = 0;
     game.current = [];
@@ -136,6 +142,14 @@ export function createGame(dictionary, seed) {
     game.lettersUsed += word.length;
     game.streak = result.streak;
     if (result.streak > game.bestStreak) game.bestStreak = result.streak;
+    // Track where the points came from, and the weave chain itself.
+    game.breakdown.base += result.base + result.lenBonus;
+    game.breakdown.weave += result.weaveBonus;
+    if (result.ladder) game.breakdown.ladder += 15;
+    if (result.bingo) game.breakdown.bingo += 50;
+    if (result.doubleThread) game.breakdown.thread += result.threadBonus;
+    game.chain = result.woven ? [...game.chain, word] : [word];
+    if (game.chain.length > game.bestChain.length) game.bestChain = [...game.chain];
     game.prevWord = word;
     if (result.points > game.bestPoints) {
       game.bestPoints = result.points;
@@ -143,6 +157,7 @@ export function createGame(dictionary, seed) {
     }
     const tags = [];
     if (result.woven) tags.push(`WEAVE x${result.mult}`);
+    if (result.doubleThread) tags.push('DOUBLE THREAD +10');
     if (result.ladder) tags.push(`LADDER +15`);
     if (result.bingo) tags.push('BINGO +50');
     if (result.goldUsed) tags.push('GOLD x3');
@@ -154,7 +169,8 @@ export function createGame(dictionary, seed) {
     } else if (result.woven && result.ladder) {
       say(`Woven + ladder! "${word}" scores ${result.points}.`, 'good');
     } else if (result.woven) {
-      say(`Woven! "${word}" shares a letter — streak x${result.mult}. +${result.points}`, 'good');
+      const thread = result.doubleThread ? ' Double thread — two shared letters, +10!' : '';
+      say(`Woven! "${word}" shares ${result.shared.join(', ')} — streak x${result.mult}. +${result.points}${thread}`, 'good');
     } else if (result.ladder) {
       say(`Ladder! "${word}" is one longer — +${result.points}.`, 'good');
     } else {
@@ -227,6 +243,9 @@ export function createGame(dictionary, seed) {
           { word: 'LOW', points: 18, tags: [] },
           { word: 'ROW', points: 22, tags: ['WEAVE x1.5'] },
         ];
+        game.breakdown = { base: 93, weave: 10, ladder: 15, bingo: 0, thread: 10 };
+        game.bestChain = ['LOW', 'ROW'];
+        game.chain = ['LOW', 'ROW'];
         game.foundSet = new Set(game.found.map((f) => f.word));
         game.current = tilesFor('WEAVE', game.rack) ?? [];
         say('Woven! "ROW" shares a letter — streak x1.5. +22', 'good');
@@ -241,13 +260,16 @@ export function createGame(dictionary, seed) {
         game.bestPoints = 86;
         game.found = [
           { word: 'WEAR', points: 26, tags: [] },
-          { word: 'WAVE', points: 38, tags: ['WEAVE x1.5'] },
-          { word: 'WEAVE', points: 64, tags: ['WEAVE x2', 'GOLD x3'] },
-          { word: 'WEAVER', points: 86, tags: ['WEAVE x2.5', 'LADDER +15'] },
+          { word: 'WAVE', points: 38, tags: ['WEAVE x1.5', 'DOUBLE THREAD +10'] },
+          { word: 'WEAVE', points: 64, tags: ['WEAVE x2', 'GOLD x3', 'DOUBLE THREAD +10'] },
+          { word: 'WEAVER', points: 86, tags: ['WEAVE x2.5', 'LADDER +15', 'DOUBLE THREAD +10'] },
         ];
+        game.breakdown = { base: 190, weave: 82, ladder: 30, bingo: 0, thread: 40 };
+        game.bestChain = ['WEAR', 'WAVE', 'WEAVE', 'WEAVER'];
+        game.chain = ['WEAR', 'WAVE', 'WEAVE', 'WEAVER'];
         game.foundSet = new Set(game.found.map((f) => f.word));
         game.current = tilesFor('GEAR', game.rack) ?? [];
-        say('Woven! "WEAVER" shares a letter — streak x2.5. +86', 'good');
+        say('Woven! "WEAVER" shares 4 letters — double thread! +86', 'good');
       }
       return true;
     }
@@ -262,12 +284,15 @@ export function createGame(dictionary, seed) {
       game.timeLeftMs = 0;
       game.found = [
         { word: 'WEAR', points: 26, tags: [] },
-        { word: 'WAVE', points: 38, tags: ['WEAVE x1.5'] },
-        { word: 'WEAVE', points: 64, tags: ['WEAVE x2', 'GOLD x3'] },
-        { word: 'WEAVER', points: 86, tags: ['WEAVE x2.5', 'LADDER +15'] },
+        { word: 'WAVE', points: 38, tags: ['WEAVE x1.5', 'DOUBLE THREAD +10'] },
+        { word: 'WEAVE', points: 64, tags: ['WEAVE x2', 'GOLD x3', 'DOUBLE THREAD +10'] },
+        { word: 'WEAVER', points: 86, tags: ['WEAVE x2.5', 'LADDER +15', 'DOUBLE THREAD +10'] },
         { word: 'GOLD', points: 34, tags: [] },
         { word: 'GEAR', points: 29, tags: ['WEAVE x1.5'] },
       ];
+      game.breakdown = { base: 290, weave: 116, ladder: 30, bingo: 0, thread: 50 };
+      game.bestChain = ['WEAR', 'WAVE', 'WEAVE', 'WEAVER'];
+      game.chain = [];
       game.foundSet = new Set(game.found.map((f) => f.word));
       endRound('time');
       return true;

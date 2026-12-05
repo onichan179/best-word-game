@@ -41,16 +41,57 @@ body {
 #timer-fill { height: 100%; width: 100%; background: var(--gold); border-radius: 4px; transition: width 0.2s linear; }
 #timer-fill.low { background: var(--red); }
 
+/* Weave demo on the menu: the twist, shown as tiles, not just told. */
+.weave-demo {
+  background: var(--paper-2); border: 2px solid var(--tile-edge); border-radius: 12px;
+  padding: 10px 18px 12px; margin: 0 0 14px; box-shadow: var(--shadow); text-align: center;
+}
+.demo-title { font-family: Verdana, sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--ink-soft); margin-bottom: 6px; }
+.demo-word { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.dt {
+  display: inline-block; width: 32px; height: 32px; line-height: 32px; font-size: 20px; font-weight: 700;
+  background: var(--tile); border: 2px solid var(--tile-edge); border-radius: 7px; box-shadow: var(--shadow);
+}
+.dt.tl { background: var(--gold-soft); border-color: var(--gold); color: #6b4d00; }
+.demo-pts { font-weight: 700; color: var(--thread); font-size: 18px; margin-left: 6px; }
+.demo-tag {
+  font-family: Verdana, sans-serif; font-size: 10px; background: var(--gold-soft);
+  border-radius: 4px; padding: 2px 6px; color: #6b4d00; font-weight: 700; margin-left: 4px;
+}
+.demo-arrow { font-size: 13px; color: var(--ink-soft); font-style: italic; margin: 3px 0; }
+
+/* Live weave chain strip on the play screen. */
+.chain-strip {
+  margin-top: 14px; padding: 10px 14px; background: var(--paper-2);
+  border: 2px solid var(--tile-edge); border-radius: 10px; box-shadow: var(--shadow);
+  font-size: 20px; font-weight: 700; letter-spacing: 1px; text-align: center; min-height: 48px;
+}
+.chain-label { font-family: Verdana, sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--ink-soft); margin-right: 8px; }
+.chain-arrow { color: var(--thread); margin: 0 6px; }
+.chain-word .tl { color: var(--thread); text-decoration: underline; text-decoration-thickness: 3px; }
+.chain-empty { font-size: 15px; font-weight: 400; font-style: italic; color: var(--ink-soft); letter-spacing: 0; }
+
+/* Score breakdown on the end screen. */
+.breakdown { max-width: 640px; margin: 0 auto 8px; }
+.breakdown h2 { text-align: center; }
+.breakdown-strip {
+  text-align: center; font-size: 16px; background: var(--paper-2);
+  border: 2px solid var(--tile-edge); border-radius: 8px; padding: 8px 12px; margin: 0 0 6px;
+}
+.breakdown-strip b { color: var(--thread); }
+.breakdown-chain { text-align: center; font-size: 15px; margin: 0; }
+.breakdown-chain b { letter-spacing: 1px; }
+
 /* Screens */
 .screen { padding: 8px 0; }
-.screen h1 { font-size: 52px; margin: 14px 0 4px; letter-spacing: 3px; text-align: center; }
+.screen h1 { font-size: 52px; margin: 8px 0 4px; letter-spacing: 3px; text-align: center; }
 .screen h1 span { color: var(--thread); }
-.tagline { text-align: center; color: var(--ink-soft); font-style: italic; margin: 0 0 18px; font-size: 18px; }
-.rules { display: grid; gap: 10px; margin: 0 0 20px; }
+.tagline { text-align: center; color: var(--ink-soft); font-style: italic; margin: 0 0 12px; font-size: 18px; }
+.rules { display: grid; gap: 8px; margin: 0 0 16px; }
 .rule {
   display: flex; gap: 14px; align-items: flex-start;
   background: var(--paper-2); border: 2px solid var(--tile-edge); border-radius: 12px;
-  padding: 12px 16px; box-shadow: var(--shadow);
+  padding: 10px 16px; box-shadow: var(--shadow);
 }
 .rule b { color: var(--thread); white-space: nowrap; font-family: Verdana, sans-serif; font-size: 13px; padding-top: 2px; }
 .rule span { font-size: 16px; line-height: 1.45; }

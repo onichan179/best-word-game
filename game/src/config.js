@@ -13,6 +13,7 @@ export const MAX_WORD_LEN = 7;
 export const BINGO_BONUS = 50;
 export const BINGO_TIME_BONUS_MS = 10_000;
 export const LADDER_BONUS = 15;
+export const THREAD_BONUS = 10;
 export const WEAVE_STEP = 0.5;
 export const WEAVE_MAX_MULT = 4;
 export const MIN_FORMABLE_WORDS = 8;

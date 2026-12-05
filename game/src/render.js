@@ -3,7 +3,7 @@
 
 import { ROUND_MS } from './config.js';
 import { letterValue } from './scoring.js';
-import { weaveMultiplier } from './scoring.js';
+import { sharedLetters, weaveMultiplier } from './scoring.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,6 +15,19 @@ function fmtTime(ms) {
 function foundItemHTML(entry) {
   const tags = (entry.tags ?? []).map((t) => `<span class="tag">${t}</span>`).join('');
   return `<li>${entry.word}<span class="pts">+${entry.points}</span>${tags}</li>`;
+}
+
+// The live weave chain: the last few found words, joined with arrows, the
+// letters each word shares with the one before it lit up in thread gold.
+function chainHTML(found) {
+  const tail = found.slice(-4);
+  if (tail.length === 0) return '<span class="chain-empty">No weave yet — your first word sets the thread.</span>';
+  return tail.map((entry, i) => {
+    if (i === 0) return `<span class="chain-word">${entry.word}</span>`;
+    const shared = new Set(sharedLetters(entry.word, tail[i - 1].word));
+    const letters = [...entry.word].map((ch) => `<span class="${shared.has(ch) ? 'tl' : ''}">${ch}</span>`).join('');
+    return `<span class="chain-arrow">→</span><span class="chain-word">${letters}</span>`;
+  }).join('');
 }
 
 export function createRenderer() {
@@ -71,10 +84,11 @@ export function createRenderer() {
       $('streak-note').textContent = s.streak > 0
         ? `${s.streak} woven in a row — share a letter to keep it`
         : 'share a letter to weave';
-      // Found words.
+      // Found words + the live weave chain.
       $('found-count').textContent = String(s.found.length);
       $('found-empty').hidden = s.found.length > 0;
       foundListEl.innerHTML = [...s.found].reverse().map(foundItemHTML).join('');
+      $('chain-strip').innerHTML = `<span class="chain-label">WEAVE CHAIN</span> ${chainHTML(s.found)}`;
       $('status').textContent = s.message?.text ?? '';
       return;
     }
@@ -85,6 +99,13 @@ export function createRenderer() {
     $('over-best').textContent = s.bestWord ? `${s.bestWord} (+${s.bestPoints})` : '—';
     $('over-letters').textContent = String(s.lettersUsed);
     $('over-streak').textContent = `×${weaveMultiplier(s.bestStreak ?? s.streak)}`;
+    const bd = s.breakdown ?? { base: 0, weave: 0, ladder: 0, bingo: 0, thread: 0 };
+    $('over-base').textContent = `+${bd.base}`;
+    $('over-weave').textContent = `+${bd.weave}`;
+    $('over-ladder').textContent = `+${bd.ladder}`;
+    $('over-thread').textContent = `+${bd.thread}`;
+    $('over-bingo').textContent = `+${bd.bingo}`;
+    $('over-chain').textContent = (s.bestChain ?? []).length > 0 ? s.bestChain.join(' → ') : '—';
     $('over-list').innerHTML = s.found.map(foundItemHTML).join('');
     try {
       const prev = JSON.parse(localStorage.getItem('wordweave-best') ?? 'null');
