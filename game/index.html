@@ -24,10 +24,18 @@
     <section id="screen-menu" class="screen">
       <h1>WORD<span>WEAVE</span></h1>
       <p class="tagline">A 90-second anagram blitz with a twist: weave your words together.</p>
+      <div class="weave-demo" aria-label="Example weave">
+        <div class="demo-title">SEE THE WEAVE — ONE THREAD, THREE WORDS</div>
+        <div class="demo-word"><span class="dt tl">W</span><span class="dt">E</span><span class="dt tl">A</span><span class="dt">R</span><span class="demo-pts">+26</span></div>
+        <div class="demo-arrow">shares W · A · E &nbsp;→&nbsp; streak ×1.5</div>
+        <div class="demo-word"><span class="dt tl">W</span><span class="dt tl">A</span><span class="dt">V</span><span class="dt tl">E</span><span class="demo-pts">+38</span><span class="demo-tag">DOUBLE THREAD +10</span></div>
+        <div class="demo-arrow">shares W · A · V · E &nbsp;→&nbsp; streak ×2</div>
+        <div class="demo-word"><span class="dt tl">W</span><span class="dt">E</span><span class="dt tl">A</span><span class="dt tl">V</span><span class="dt tl">E</span><span class="demo-pts">+64</span><span class="demo-tag">GOLD ×3</span></div>
+      </div>
       <div class="rules">
         <div class="rule"><b>1 · BUILD</b><span>Type or click tiles to build a word (3–7 letters), then press <kbd>Enter</kbd>. Each tile can be used once.</span></div>
         <div class="rule"><b>2 · WEAVE</b><span>A word that shares a letter with your last word keeps the weave alive — streak ×1.5, ×2, ×2.5… A word with no shared letter breaks it.</span></div>
-        <div class="rule"><b>3 · CLIMB</b><span>A word exactly one letter longer than the last earns LADDER +15. Use all 7 tiles for BINGO +50 and +10 seconds. The gold tile is worth triple.</span></div>
+        <div class="rule"><b>3 · CLIMB</b><span>A word exactly one letter longer than the last earns LADDER +15. Share TWO letters with the last word for DOUBLE THREAD +10. Use all 7 tiles for BINGO +50 and +10 seconds. The gold tile is worth triple.</span></div>
         <div class="rule"><b>4 · KEEP GOING</b><span>Used tiles are replaced with fresh letters, so the rack never runs dry. Find as many words as you can before the clock runs out.</span></div>
       </div>
       <button id="btn-start" class="big-btn">▶ &nbsp;START WEAVING</button>
@@ -46,6 +54,7 @@
         <button id="btn-clear" class="btn">CLEAR</button>
         <div class="streak-box">WEAVE STREAK <b id="streak">×1</b><span id="streak-note">share a letter to weave</span></div>
       </div>
+      <div id="chain-strip" class="chain-strip" aria-label="Current weave chain"></div>
       <div class="found-wrap">
         <h2>WORDS FOUND <span id="found-count">0</span></h2>
         <ul id="found-list" class="found-list"></ul>
@@ -65,6 +74,11 @@
           <div><span class="hud-label">LETTERS USED</span><b id="over-letters">0</b></div>
           <div><span class="hud-label">BEST STREAK</span><b id="over-streak">×1</b></div>
         </div>
+      </div>
+      <div class="breakdown">
+        <h2>WHERE THE POINTS CAME FROM</h2>
+        <p class="breakdown-strip">BASE <b id="over-base">+0</b> · WEAVE <b id="over-weave">+0</b> · LADDER <b id="over-ladder">+0</b> · THREAD <b id="over-thread">+0</b> · BINGO <b id="over-bingo">+0</b></p>
+        <p class="breakdown-chain">BEST WEAVE CHAIN <b id="over-chain">—</b></p>
       </div>
       <h2>YOUR WORDS</h2>
       <ul id="over-list" class="found-list"></ul>
