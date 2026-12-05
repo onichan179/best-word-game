@@ -60,6 +60,41 @@ test('scoring: a woven word multiplies base+length, bingo adds 50', async () => 
   assert.equal(seven.bingo, true);
 });
 
+test('scoring: sharing two or more letters pays DOUBLE THREAD +10', async () => {
+  // WAVE after WEAR shares W, A and E: double thread.
+  const thread = scoreWord('WAVE', 'WEAR', 0, null);
+  assert.equal(thread.woven, true);
+  assert.deepEqual(thread.shared, ['W', 'A', 'E']);
+  assert.equal(thread.doubleThread, true);
+  assert.equal(thread.threadBonus, 10);
+  // base 10 + length 5 = 15, x1.5 -> 23 (weave +8), +10 thread = 33.
+  assert.equal(thread.points, 33);
+  // GOLD after PLAY shares only L: woven, but no double thread.
+  const single = scoreWord('GOLD', 'PLAY', 0, null);
+  assert.equal(single.woven, true);
+  assert.deepEqual(single.shared, ['L']);
+  assert.equal(single.doubleThread, false);
+  assert.equal(single.threadBonus, 0);
+  assert.equal(single.points, 17);
+});
+
+test('game: score breakdown and best chain accumulate as words are found', async () => {
+  const game = createGame(SMALL_DICT, 7);
+  game.startRound();
+  game.state.rack = ['W', 'E', 'A', 'R', 'X', 'X', 'X'].map((ch, i) => ({ id: 400 + i, ch, gold: false }));
+  for (const ch of 'WEAR') game.selectLetter(ch);
+  assert.equal(game.submitWord().ok, true);
+  assert.deepEqual(game.state.breakdown, { base: 12, weave: 0, ladder: 0, bingo: 0, thread: 0 });
+  game.state.rack = ['W', 'A', 'V', 'E', 'X', 'X', 'X'].map((ch, i) => ({ id: 500 + i, ch, gold: false }));
+  for (const ch of 'WAVE') game.selectLetter(ch);
+  const res = game.submitWord();
+  assert.equal(res.ok, true);
+  assert.equal(res.doubleThread, true);
+  assert.deepEqual(game.state.breakdown, { base: 27, weave: 8, ladder: 0, bingo: 0, thread: 10 });
+  assert.equal(game.state.score, 45);
+  assert.deepEqual(game.state.bestChain, ['WEAR', 'WAVE']);
+});
+
 test('rack: 7 tiles, one gold, letters can form words', async () => {
   const rng = mulberry32(42);
   const { rack } = dealRack(rng, freshBag(rng));
